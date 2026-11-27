@@ -569,6 +569,10 @@ function getCategory(bmi) {
   };
 }
 
+function isOutOfRangeBmi(bmi) {
+  return bmi < 18.5 || bmi >= 25;
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   errorMessage.hidden = true;
@@ -613,7 +617,7 @@ form.addEventListener("submit", (event) => {
   renderWorkoutPlan(category.planKey || category.key);
   bmiValue.textContent = bmi.toFixed(1);
   bmiValue.dataset.status =
-    !needsAgeBasedInterpretation && (category.key === "underweight" || category.key === "overweight")
+    !needsAgeBasedInterpretation && isOutOfRangeBmi(bmi)
       ? "out-of-range"
       : "normal";
   bmiCategory.textContent = category.name;

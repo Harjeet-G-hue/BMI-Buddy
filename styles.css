@@ -285,7 +285,7 @@ h2 {
 }
 
 .result-number output[data-status="out-of-range"] {
-  color: #b94a48;
+  color: #c62828;
 }
 
 .result-description {
