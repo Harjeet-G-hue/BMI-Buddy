@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BMI Buddy logo">
+  <rect width="64" height="64" rx="18" fill="#dceade"/>
+  <path d="M32 48.5c-2.6-2.2-14.5-12.3-14.5-22.2A8.5 8.5 0 0 1 32 21.8a8.5 8.5 0 0 1 14.5 4.5c0 9.9-11.9 20-14.5 22.2Z"
+        fill="#316d56"/>
+  <path d="M20.5 34h7l3-7 4.2 14 3.2-7h5.6"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>

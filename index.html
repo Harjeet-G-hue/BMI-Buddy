@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculate BMI with age-aware guidance, read general health tips, and explore beginner workout plans."
+    />
+    <title>BMI Buddy</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="site-header">
+        <a class="wordmark" href="#" aria-label="BMI Buddy home">
+          <img class="wordmark-icon" src="logo.svg" alt="" />
+          <span>BMI Buddy</span>
+        </a>
+        <span class="header-note">A simple check-in</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">BODY MASS INDEX</p>
+        <h1 id="page-title">A little insight,<br />for your wellbeing.</h1>
+        <p class="intro-copy">
+          Enter your age, height, and weight to calculate BMI and see general
+          health pointers. Gender is optional.
+        </p>
+      </section>
+
+      <section class="calculator-card" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR NUMBERS</p>
+            <h2 id="calculator-title">Calculate your BMI</h2>
+          </div>
+          <span class="unit-note">Metric · cm and kg</span>
+        </div>
+
+        <form id="bmi-form" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="age">Age</label>
+              <div class="input-wrap">
+                <input
+                  id="age"
+                  name="age"
+                  type="number"
+                  min="2"
+                  max="120"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="e.g. 30"
+                  aria-describedby="age-hint form-error"
+                  required
+                />
+                <span aria-hidden="true">years</span>
+              </div>
+              <p class="field-hint" id="age-hint">For ages under 20, BMI needs age-based interpretation</p>
+            </div>
+            <div class="field">
+              <label for="gender">Gender <span class="optional-label">(optional)</span></label>
+              <div class="input-wrap">
+                <select id="gender" name="gender" aria-describedby="gender-hint">
+                  <option value="">Prefer not to say</option>
+                  <option value="woman">Woman</option>
+                  <option value="man">Man</option>
+                  <option value="nonbinary">Non-binary</option>
+                </select>
+              </div>
+              <p class="field-hint" id="gender-hint">Gender does not change the standard adult BMI formula</p>
+            </div>
+            <div class="field">
+              <label for="height">Height</label>
+              <div class="input-wrap">
+                <input
+                  id="height"
+                  name="height"
+                  type="number"
+                  min="50"
+                  max="300"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="e.g. 170"
+                  aria-describedby="height-hint form-error"
+                  required
+                />
+                <span aria-hidden="true">cm</span>
+              </div>
+              <p class="field-hint" id="height-hint">Enter your height in centimeters</p>
+            </div>
+            <div class="field">
+              <label for="weight">Weight</label>
+              <div class="input-wrap">
+                <input
+                  id="weight"
+                  name="weight"
+                  type="number"
+                  min="10"
+                  max="500"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="e.g. 65"
+                  aria-describedby="weight-hint form-error"
+                  required
+                />
+                <span aria-hidden="true">kg</span>
+              </div>
+              <p class="field-hint" id="weight-hint">Enter your weight in kilograms</p>
+            </div>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="calculate-button" type="submit">
+            Calculate BMI <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="result" id="result" aria-live="polite" aria-atomic="true" tabindex="-1" hidden>
+          <div class="result-number">
+            <span class="result-label">YOUR BMI</span>
+            <output id="bmi-value" for="height weight">—</output>
+          </div>
+          <div class="result-description">
+            <span class="category-badge" id="bmi-category"></span>
+            <p id="result-message"></p>
+          </div>
+        </div>
+        <p class="age-guidance" id="age-guidance" role="status" hidden>
+          For ages under 20, BMI is interpreted using age-based growth percentiles,
+          not adult categories. This calculator does not calculate those
+          percentiles.
+        </p>
+
+        <div class="workout-prompt" id="workout-prompt" hidden>
+          <p>Would you like a workout plan tailored to your BMI range?</p>
+          <div class="workout-choice">
+            <button class="choice-button choice-yes" id="workout-yes" type="button">Yes, show me</button>
+            <button class="choice-button choice-no" id="workout-no" type="button">No, thanks</button>
+          </div>
+        </div>
+        <p class="workout-thanks" id="workout-thanks" role="status" tabindex="-1" hidden>
+          Thanks for using our website!
+        </p>
+      </section>
+
+      <section class="workout" id="workout-plan" aria-labelledby="workout-title" hidden>
+        <div class="guidance-heading">
+          <div>
+            <p class="eyebrow">PICK YOUR SETTING</p>
+            <h2 id="workout-title" tabindex="-1">Which do you prefer?</h2>
+          </div>
+          <p class="guidance-intro">
+            Choose home or gym for a BMI-adjusted four-day split. Each strength
+            day pairs two muscle groups and leaves room for recovery.
+          </p>
+        </div>
+
+        <aside class="timeline-note" aria-labelledby="timeline-title">
+          <h3 id="timeline-title">How long to reach a healthy BMI?</h3>
+          <p>
+            The standard adult healthy range is often listed as BMI 18.5–24.9,
+            but it is not a personal target. There is no reliable average time
+            we can calculate from BMI and workouts alone. BMI changes vary with
+            health, nutrition, medication, age, and other factors; daily
+            exercise does not guarantee a particular BMI. A healthcare
+            professional can help set a safe, personal goal.
+          </p>
+        </aside>
+
+        <p class="recovery-note">
+          Allow at least 48 hours before repeating the same strength exercises;
+          recovery days are part of the plan.
+        </p>
+
+        <div class="workout-mode-choice" role="group" aria-label="Choose a workout setting">
+          <button
+            class="choice-button mode-button"
+            id="home-workouts-button"
+            type="button"
+            aria-pressed="false"
+            aria-controls="home-workouts-plan"
+          >
+            Home workouts
+          </button>
+          <button
+            class="choice-button mode-button"
+            id="gym-workouts-button"
+            type="button"
+            aria-pressed="false"
+            aria-controls="gym-workouts-plan"
+          >
+            Gym workouts
+          </button>
+        </div>
+
+        <section class="weekly-plan" id="home-workouts-plan" aria-labelledby="home-plan-title" hidden>
+          <h3 id="home-plan-title" tabindex="-1">Home workout timetable</h3>
+          <p class="plan-summary" id="home-plan-summary"></p>
+          <p class="plan-summary" id="home-plan-instructions"></p>
+          <div class="table-scroll">
+            <table class="week-table">
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Focus</th>
+                  <th scope="col">Workouts</th>
+                  <th scope="col">Time</th>
+                </tr>
+              </thead>
+              <tbody id="home-plan-days">
+                <tr>
+                  <th scope="row">Monday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/4720311/pexels-photo-4720311.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Wall push-up" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Chest + triceps</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Chest:</strong> wall push-ups; wide-hand wall push-ups (different chest emphasis)</li>
+                      <li><strong>Triceps:</strong> overhead band extensions (long-head emphasis); band press-downs (other triceps heads)</li>
+                    </ul>
+                  </td>
+                  <td>1 comfortable set of 8 per movement</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tuesday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/4662331/pexels-photo-4662331.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Bodyweight squat" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Quadriceps + glutes</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Quadriceps:</strong> chair squats; supported split squats</li>
+                      <li><strong>Glutes:</strong> glute bridges (glute max); side-lying leg raises (glute medius)</li>
+                    </ul>
+                  </td>
+                  <td>1 comfortable set of 8 per movement</td>
+                </tr>
+                <tr>
+                  <th scope="row">Wednesday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/4534605/pexels-photo-4534605.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Gentle yoga pose" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Recovery</td>
+                  <td>Gentle yoga or an easy walk</td>
+                  <td>10–15 min</td>
+                </tr>
+                <tr>
+                  <th scope="row">Thursday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/5067736/pexels-photo-5067736.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Resistance band exercise" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Back + biceps</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Back:</strong> band rows (mid-back); straight-arm band pull-downs (lats)</li>
+                      <li><strong>Biceps:</strong> supinated bottle curls; hammer curls (biceps and forearm flexors)</li>
+                    </ul>
+                  </td>
+                  <td>1 comfortable set of 8 per movement</td>
+                </tr>
+                <tr>
+                  <th scope="row">Friday</th>
+                  <td class="rest-picture">—</td>
+                  <td>Recovery</td>
+                  <td>Rest or gentle mobility</td>
+                  <td>Rest</td>
+                </tr>
+                <tr>
+                  <th scope="row">Saturday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/4047105/pexels-photo-4047105.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Plank exercise for core and shoulders" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Shoulders + core</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Shoulders:</strong> front raises (front delts); lateral raises (side delts)</li>
+                      <li><strong>Core:</strong> dead bugs (deep core control); knee plank (front core)</li>
+                    </ul>
+                  </td>
+                  <td>1 comfortable set of 8 per movement; plank 10–20 sec</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sunday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/7928356/pexels-photo-7928356.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Bridge exercise for hamstrings" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Hamstrings + calves</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Hamstrings:</strong> towel hamstring curls; bridge walk-outs</li>
+                      <li><strong>Calves:</strong> straight-knee calf raises (gastrocnemius); bent-knee calf raises (soleus)</li>
+                    </ul>
+                  </td>
+                  <td>1 comfortable set of 8 per movement</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="weekly-plan" id="gym-workouts-plan" aria-labelledby="gym-plan-title" hidden>
+          <h3 id="gym-plan-title" tabindex="-1">Gym workout timetable</h3>
+          <p class="plan-summary" id="gym-plan-summary"></p>
+          <div class="table-scroll">
+            <table class="week-table">
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Focus</th>
+                  <th scope="col">Workouts</th>
+                  <th scope="col">Time</th>
+                </tr>
+              </thead>
+              <tbody id="gym-plan-days">
+                <tr>
+                  <th scope="row">Monday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/6539838/pexels-photo-6539838.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Chest press machine exercise" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Chest + triceps</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Chest:</strong> machine chest press; incline chest press machine (upper-chest emphasis)</li>
+                      <li><strong>Triceps:</strong> cable press-downs (lateral/medial-head emphasis); overhead cable extensions (long-head emphasis)</li>
+                    </ul>
+                  </td>
+                  <td>1 light set of 8 per movement</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tuesday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/6844939/pexels-photo-6844939.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Seated leg press machine" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Quadriceps + glutes</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Quadriceps:</strong> leg press; leg extension</li>
+                      <li><strong>Glutes:</strong> hip thrust machine (glute max); hip abduction machine (glute medius)</li>
+                    </ul>
+                  </td>
+                  <td>1 light set of 8 per movement</td>
+                </tr>
+                <tr>
+                  <th scope="row">Wednesday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/19254708/pexels-photo-19254708.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Stationary bike workout" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Recovery</td>
+                  <td>Easy stationary bike</td>
+                  <td>10–15 min</td>
+                </tr>
+                <tr>
+                  <th scope="row">Thursday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/37208480/pexels-photo-37208480.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Lat pulldown machine exercise" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Back + biceps</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Back:</strong> lat pulldown (lats); seated cable row (mid-back)</li>
+                      <li><strong>Biceps:</strong> preacher curl machine (short-head emphasis); incline dumbbell curl (long-head emphasis)</li>
+                    </ul>
+                  </td>
+                  <td>1 light set of 8 per movement</td>
+                </tr>
+                <tr>
+                  <th scope="row">Friday</th>
+                  <td class="rest-picture">—</td>
+                  <td>Recovery</td>
+                  <td>Rest or gentle mobility</td>
+                  <td>Rest</td>
+                </tr>
+                <tr>
+                  <th scope="row">Saturday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/34669288/pexels-photo-34669288.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Shoulder press machine exercise" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Shoulders + core</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Shoulders:</strong> shoulder press (front delts); cable lateral raise (side delts); reverse-fly machine (rear delts)</li>
+                      <li><strong>Core:</strong> dead bug (deep core control); plank (front core)</li>
+                    </ul>
+                  </td>
+                  <td>1 light set of 8 per movement; plank 10–20 sec</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sunday</th>
+                  <td><img class="schedule-photo" src="https://images.pexels.com/photos/13965339/pexels-photo-13965339.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="Calf raise exercise" loading="lazy" referrerpolicy="no-referrer" /></td>
+                  <td>Hamstrings + calves</td>
+                  <td>
+                    <ul class="exercise-list">
+                      <li><strong>Hamstrings:</strong> seated leg curl (knee flexion); light dumbbell Romanian deadlift (hip hinge)</li>
+                      <li><strong>Calves:</strong> standing calf raise (gastrocnemius); seated calf raise (soleus)</li>
+                    </ul>
+                  </td>
+                  <td>1 light set of 8 per movement</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p class="workout-note">
+          BMI is only a general screening measure and does not determine fitness
+          or which exercise is right for you. The listed angles and grips
+          emphasize different muscle heads but do not isolate them completely.
+          Start at a comfortable pace, use controlled form, and rest when
+          needed. For gym machines, start with light resistance and ask staff
+          for setup guidance. Stop if you feel pain, dizziness, or unwell; check
+          with a healthcare professional if you have health concerns.
+        </p>
+      </section>
+
+      <section class="guidance" id="bmi-guidance" aria-labelledby="guidance-title">
+        <div class="guidance-heading">
+          <div>
+            <p class="eyebrow">A GENTLE GUIDE</p>
+            <h2 id="guidance-title">Small, supportive steps</h2>
+          </div>
+          <p class="guidance-intro">
+            General wellbeing ideas for different BMI ranges. There’s no
+            one-size-fits-all approach.
+          </p>
+        </div>
+
+        <div class="tips-grid">
+          <article class="tip-card" data-category="underweight">
+            <span class="tip-icon underweight-icon" aria-hidden="true">↗</span>
+            <h3>Below the healthy range</h3>
+            <p class="range">BMI below 18.5</p>
+            <p>
+              Consider regular, nourishing meals and snacks with a mix of
+              protein, carbohydrates, and healthy fats. A healthcare
+              professional or dietitian can help you explore any unplanned
+              weight changes.
+            </p>
+          </article>
+          <article class="tip-card" data-category="healthy">
+            <span class="tip-icon healthy-icon" aria-hidden="true">✳</span>
+            <h3>In the healthy range</h3>
+            <p class="range">BMI 18.5–24.9</p>
+            <p>
+              Keep supporting your wellbeing with varied, balanced meals,
+              enough rest, and routine health checkups. Health is about more
+              than a number, so focus on habits that feel sustainable.
+            </p>
+          </article>
+          <article class="tip-card" data-category="overweight">
+            <span class="tip-icon overweight-icon" aria-hidden="true">♡</span>
+            <h3>Above the healthy range</h3>
+            <p class="range">BMI 25 and above</p>
+            <p>
+              Try focusing on satisfying, balanced meals and everyday habits
+              that support your overall health. A clinician can offer
+              personalized, non-judgmental guidance based on your health and
+              circumstances.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>A note on BMI</strong>
+          BMI is a screening estimate, not a diagnosis. It may not be suitable
+          for children, teens, pregnancy, or every body type. If you have
+          concerns, speak with a healthcare professional.
+        </p>
+      </aside>
+
+      <footer>Take what’s useful. Leave what isn’t.</footer>
+    </main>
+  </body>
+</html>
