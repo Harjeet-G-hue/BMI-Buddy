@@ -612,6 +612,10 @@ form.addEventListener("submit", (event) => {
     : getCategory(bmi);
   renderWorkoutPlan(category.planKey || category.key);
   bmiValue.textContent = bmi.toFixed(1);
+  bmiValue.dataset.status =
+    !needsAgeBasedInterpretation && (category.key === "underweight" || category.key === "overweight")
+      ? "out-of-range"
+      : "normal";
   bmiCategory.textContent = category.name;
   bmiCategory.dataset.category = category.key;
   resultMessage.textContent = category.message;

@@ -284,6 +284,10 @@ h2 {
   line-height: 1.2;
 }
 
+.result-number output[data-status="out-of-range"] {
+  color: #b94a48;
+}
+
 .result-description {
   padding-left: 20px;
   border-left: 1px solid #dce6db;
